@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<!-- saved from url=(0040)file:///C:/Users/ishxx/love-bombing.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="./Will You Be My Valentine__files/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+        }
+        
+        body {
+            background-color: #ffd6e7; /* Baby pink */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .cat-container {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            bottom: 30px;
+            right: 30px;
+            opacity: 0.8;
+            z-index: 1;
+        }
+        
+        
+        .container {
+            text-align: center;
+            max-width: 700px;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+            z-index: 2;
+            position: relative;
+            border: 8px solid #ff9ec0;
+            margin: 20px;
+        }
+        
+        h1 {
+            color: #ff4081;
+            font-size: 3.2rem;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 0 #ffe4f2;
+            line-height: 1.2;
+        }
+        
+        .heart-icon {
+            color: #ff4081;
+            font-size: 4rem;
+            margin: 20px 0;
+            display: inline-block;
+            animation: heartbeat 1.2s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .valentine-btn {
+            padding: 18px 45px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            min-width: 160px;
+            position: relative;
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.1);
+        }
+        
+        .valentine-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 rgba(0, 0, 0, 0.1);
+        }
+        
+        .valentine-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+        }
+        
+        #yesBtn {
+            background-color: #ff4081;
+            color: white;
+        }
+        
+        #yesBtn:hover {
+            background-color: #ff1a66;
+        }
+        
+        #noBtn {
+            background-color: #36d399;
+            color: white;
+            transition: all 0.2s ease;
+        }
+        
+        #noBtn:hover {
+            background-color: #2db487;
+        }
+        
+        .message {
+            display: none;
+            margin-top: 40px;
+            padding: 25px;
+            background: linear-gradient(135deg, #ffe4f2, #ffcce0);
+            border-radius: 20px;
+            animation: fadeIn 0.8s ease;
+            border: 5px solid #ff9ec0;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message h2 {
+            color: #ff4081;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .message p {
+            color: #d81b60;
+            font-size: 1.9rem;
+            line-height: 1.4;
+        }
+        
+        .message-hearts {
+            color: #ff4081;
+            font-size: 2.5rem;
+            margin-top: 10px;
+            letter-spacing: 10px;
+        }
+        
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: #ff9ec0;
+            opacity: 0.7;
+            font-size: 24px;
+            animation: floatUp 5s linear infinite;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cat-container {
+                width: 150px;
+                height: 150px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .valentine-btn {
+                padding: 15px 35px;
+                font-size: 1.5rem;
+                min-width: 140px;
+            }
+            
+            .message h2 {
+                font-size: 2.2rem;
+            }
+            
+            .message p {
+                font-size: 1.6rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 20px;
+                margin: 15px;
+            }
+            
+            .buttons {
+                gap: 15px;
+            }
+            
+            .valentine-btn {
+                padding: 14px 30px;
+                font-size: 1.3rem;
+                min-width: 120px;
+            }
+            
+            .cat-container {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts in background -->
+    <div class="floating-hearts" id="floatingHearts"><div class="floating-heart" style="left: 74.5547vw; animation-delay: 2.2737s; font-size: 34.5789px;"><i class="fas fa-heart"></i></div><div class="floating-heart" style="left: 48.3587vw; animation-delay: 2.98974s; font-size: 15.6508px;"><i class="fas fa-heart"></i></div><div class="floating-heart" style="left: 91.175vw; animation-delay: 2.23948s; font-size: 19.4894px;"><i class="fas fa-heart"></i></div><div class="floating-heart" style="left: 37.5108vw; animation-delay: 4.35803s; font-size: 21.4157px;"><i class="fas fa-heart"></i></div><div class="floating-heart" style="left: 33.2355vw; animation-delay: 1.45492s; font-size: 24.7237px;"><i class="fas fa-heart"></i></div><div class="floating-heart" style="left: 63.9691vw; animation-delay: 2.38874s; font-size: 25.1892px;"><i class="fas fa-heart"></i></div><div class="floating-heart" style="left: 56.4042vw; animation-delay: 4.6702s; font-size: 15.9112px;"><i class="fas fa-heart"></i></div><div class="floating-heart" style="left: 70.9057vw; animation-delay: 3.00527s; font-size: 20.7033px;"><i class="fas fa-heart"></i></div><div class="floating-heart" style="left: 30.3418vw; animation-delay: 2.40444s; font-size: 26.1729px;"><i class="fas fa-heart"></i></div><div class="floating-heart" style="left: 57.1959vw; animation-delay: 4.39948s; font-size: 18.852px;"><i class="fas fa-heart"></i></div><div class="floating-heart" style="left: 71.4093vw; animation-delay: 1.24346s; font-size: 17.831px;"><i class="fas fa-heart"></i></div><div class="floating-heart" style="left: 89.1231vw; animation-delay: 3.45334s; font-size: 31.6655px;"><i class="fas fa-heart"></i></div><div class="floating-heart" style="left: 11.9209vw; animation-delay: 3.5723s; font-size: 29.448px;"><i class="fas fa-heart"></i></div><div class="floating-heart" style="left: 40.9243vw; animation-delay: 4.57834s; font-size: 16.9301px;"><i class="fas fa-heart"></i></div><div class="floating-heart" style="left: 78.5857vw; animation-delay: 2.40508s; font-size: 15.9545px;"><i class="fas fa-heart"></i></div></div>
+    
+    <!-- Cute cat image -->
+    <div class="cat-container">
+        <img src="./Will You Be My Valentine__files/cat-2536662_1280.png" alt="Cute cartoon cat">
+    </div>
+    
+    <!-- Main content container -->
+    <div class="container">
+        <h1>Will you be my Valentine? <i class="fas fa-heart" style="color:#ff4081;"></i></h1>
+        
+        <div class="heart-icon">
+            <i class="fas fa-heart"></i>
+        </div>
+        
+        <div class="buttons">
+            <button class="valentine-btn" id="yesBtn">YES! <i class="fas fa-heart"></i></button>
+            <button class="valentine-btn" id="noBtn">No</button>
+        </div>
+        
+        <div class="message" id="message">
+            <h2>I knew you'd say yes! <i class="fas fa-heart"></i></h2>
+            <p>You've made me the happiest person! I love you so much!</p>
+            <div class="message-hearts">
+                <i class="fas fa-heart"></i> <i class="fas fa-heart"></i> <i class="fas fa-heart"></i>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const message = document.getElementById('message');
+            const floatingHearts = document.getElementById('floatingHearts');
+            const catContainer = document.querySelector('.cat-container');
+            
+            // Create floating hearts
+            function createFloatingHearts() {
+                for (let i = 0; i < 15; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDelay = Math.random() * 5 + 's';
+                    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    floatingHearts.appendChild(heart);
+                }
+            }
+            
+            createFloatingHearts();
+            
+            // Make the "No" button move away when clicked
+            let clickCount = 0;
+            const noButtonMessages = [
+                "Are you sure?",
+                "Think again!",
+                "Pretty please?",
+                "You'll break my heart!",
+                "Give me a chance!",
+                "Just click YES!"
+            ];
+            
+            noBtn.addEventListener('mouseover', function() {
+                // Move button to random position on hover (makes it harder to click)
+                if (clickCount > 0) {
+                    moveNoButton();
+                }
+            });
+            
+            noBtn.addEventListener('click', function() {
+                clickCount++;
+                
+                // Move the button to a random position
+                moveNoButton();
+                
+                // Change button text after a few clicks
+                if (clickCount <= noButtonMessages.length) {
+                    noBtn.textContent = noButtonMessages[clickCount - 1];
+                }
+                
+                // Make the button smaller after many clicks
+                if (clickCount >= 4) {
+                    const currentSize = parseFloat(window.getComputedStyle(noBtn).fontSize);
+                    noBtn.style.fontSize = (currentSize * 0.9) + 'px';
+                    noBtn.style.padding = '12px 25px';
+                }
+            });
+            
+            function moveNoButton() {
+                // Calculate maximum positions
+                const maxX = window.innerWidth - noBtn.offsetWidth - 40;
+                const maxY = window.innerHeight - noBtn.offsetHeight - 40;
+                
+                // Generate random position within bounds
+                const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+                const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+                
+                // Apply the new position
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+                noBtn.style.zIndex = '1000';
+            }
+            
+            // "Yes" button functionality
+            yesBtn.addEventListener('click', function() {
+                // Show the message
+                message.style.display = 'block';
+                
+                // Hide the buttons
+                document.querySelector('.buttons').style.display = 'none';
+                
+                // Change the heart animation
+                const heartIcon = document.querySelector('.heart-icon');
+                heartIcon.style.animation = 'heartbeat 0.7s infinite';
+                
+                // Create explosion of hearts
+                for (let i = 0; i < 50; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heart.style.fontSize = (Math.random() * 25 + 20) + 'px';
+                    heart.style.color = '#ff4081';
+                    floatingHearts.appendChild(heart);
+                }
+                
+                // Make the cat move a little
+                catContainer.style.transform = 'translateY(-10px)';
+                setTimeout(() => {
+                    catContainer.style.transform = 'translateY(0)';
+                }, 300);
+                
+                // Play a cute sound (using a free cat purr sound)
+                try {
+                    const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-cat-meow-119.mp3');
+                    audio.volume = 0.4;
+                    audio.play();
+                } catch (error) {
+                    console.log("Audio couldn't be played, but that's okay!");
+                }
+            });
+            
+            // Reset button position on window resize
+            window.addEventListener('resize', function() {
+                if (clickCount > 0) {
+                    noBtn.style.position = 'static';
+                    noBtn.style.zIndex = 'auto';
+                }
+            });
+        });
+    </script>
+
+</body></html>
